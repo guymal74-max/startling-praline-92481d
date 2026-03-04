@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><script>(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImJlMDcyNWEwZmIxZWZmN2I5N2MyNDEwY2U0Nzc1YmM5MGY1MWFiYTUiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNTc5MjM1Mzc5NzQ5MjA5Mjc3NyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzE4YzNjYmFlMTk1ZTBiNjZfaW5kZXguaHRtbC0zNiJ9LCJleHAiOjE3NzI1NTI3MzMsImlhdCI6MTc3MjU0OTEzMywiYWxnIjoiUlMyNTYifQ.BLWKd3g0DwvulI85xbIbO4t62V8qXFD6FRr1F9qIgBaLrZMT5TDbGfq1qxg_Adr0gtN1E53Tt_FU2fTBLd_S4Wtb9ogp9VmvngpwEcCNabRo5lal4aFZrGJPEKMP6qva98W7mCaxjQEFHZ90UcltQzv-kfD1XKZhO-_igTMc1TTFGQ9_pMasiTefPBOGHoSCG8G_AVlJKetvvQ_GNEcmdrgj_Q_pRIVZYlDnHmiIlCqjkyqqrq7hW43PAqe8XM8AF2kadklNfLdhTAdYI5WE3EQuLCXXbDFNavODzlGqMu6BwQX2iWvEAOkND5cHMag8aa9TAVnAi-6WAXr74LKRyg","c_18c3cbae195e0b66_index.html-36")</script><script>(function(){'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){const d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);const c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{let a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){const b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{const c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){const c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{const c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){const c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);const e=yield c.blob();return new Promise((f,g)=>{const k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){let c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){const c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());let e;try{const f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){const b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");const c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;let c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){const c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{let g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){const g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){const b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{const e=d?(new URL(b,d||void 0)).toString():b;let f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){const [c,,e]=ia.exec(d)||[],f=c,g=e;if(!g)return"";if(g===b)return`src: ${f};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;const c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c;const e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){const d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){const d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){let d=a.cssText;const c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){let g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];const b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){const d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){const g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}const d=new Set;b(a);return d}function ua(a,b){return t(function*(){const d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){const d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){const c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){const {width:d,height:c}=A(a,b);var e=yield wa(a,b);e=yield B(e);const f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=
+16384));f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;const c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){const a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){let b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){const b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+})();</script><script>(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script>
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script>((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-2.5-flash","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-2.5-flash-image-preview","imageTransformModelName":"gemini-3-pro-image-preview-11-2025","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"]})</script><script>(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script>(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purim Tech Quiz v3-HiTech</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest" crossorigin="anonymous"></script>
+
+  <!-- Custom CSS (v3-HiTech) -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700;900&family=Orbitron:wght@500;700;900&family=Heebo:wght@400;700;900&display=swap');
+
+    body {
+      background-color: #0a0a0f;
+      font-family: 'Heebo', sans-serif;
+      color: white;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* Animated Stars Background */
+    .stars-bg {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: #0a0a0f; z-index: -2;
+    }
+    .stars-bg::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 200%; height: 200%;
+      background-image: 
+        radial-gradient(2px 2px at 40px 60px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 90px 40px, #aaa, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 150px 120px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 200px 180px, #aaa, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 250px 70px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 300px 220px, #ccc, rgba(0,0,0,0));
+      background-repeat: repeat; background-size: 350px 350px;
+      animation: stars-move 120s linear infinite; opacity: 0.6;
+    }
+    @keyframes stars-move { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+    /* Glitch Text Title */
+    .glitch-title {
+      font-family: 'Orbitron', sans-serif; position: relative; display: inline-block;
+      color: #fff; font-size: clamp(2rem, 5vw, 4rem); font-weight: 900;
+      text-transform: uppercase; text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #00ffff;
+    }
+    .glitch-title::before, .glitch-title::after {
+      content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: transparent;
+    }
+    .glitch-title::before {
+      left: 2px; text-shadow: -2px 0 #ff00ff; clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+      animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+    }
+    .glitch-title::after {
+      left: -2px; text-shadow: -2px 0 #00ffff; clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+      animation: glitch-anim-2 3s infinite linear alternate-reverse;
+    }
+    @keyframes glitch-anim-1 {
+      0% { clip-path: polygon(0 2%, 100% 2%, 100% 5%, 0 5%); }
+      20% { clip-path: polygon(0 15%, 100% 15%, 100% 15%, 0 15%); }
+      40% { clip-path: polygon(0 10%, 100% 10%, 100% 20%, 0 20%); }
+      60% { clip-path: polygon(0 1%, 100% 1%, 100% 2%, 0 2%); }
+      80% { clip-path: polygon(0 33%, 100% 33%, 100% 33%, 0 33%); }
+      100% { clip-path: polygon(0 44%, 100% 44%, 100% 44%, 0 44%); }
+    }
+    @keyframes glitch-anim-2 {
+      0% { clip-path: polygon(0 25%, 100% 25%, 100% 30%, 0 30%); }
+      20% { clip-path: polygon(0 3%, 100% 3%, 100% 3%, 0 3%); }
+      40% { clip-path: polygon(0 5%, 100% 5%, 100% 20%, 0 20%); }
+      60% { clip-path: polygon(0 15%, 100% 15%, 100% 20%, 0 20%); }
+      80% { clip-path: polygon(0 60%, 100% 60%, 100% 60%, 0 60%); }
+      100% { clip-path: polygon(0 80%, 100% 80%, 100% 80%, 0 80%); }
+    }
+
+    .neon-box {
+      background: rgba(10, 10, 15, 0.7); backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(255, 0, 255, 0.05);
+      border-radius: 1.5rem;
+    }
+    
+    /* Rainbow Rotating QR Border */
+    .qr-rainbow-border {
+      position: relative; padding: 6px; border-radius: 1.25rem; background: #0a0a0f;
+      display: inline-block; overflow: hidden; z-index: 1; box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+    }
+    .qr-rainbow-border::before {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: conic-gradient(from 0deg, #ff00ff, #00ffff, #39ff14, #ffcc00, #ff00ff);
+      animation: spin-rainbow 3s linear infinite; z-index: -1;
+    }
+    .qr-rainbow-border::after {
+      content: ''; position: absolute; top: 4px; left: 4px; right: 4px; bottom: 4px;
+      background: #0a0a0f; border-radius: 1rem; z-index: -1;
+    }
+    @keyframes spin-rainbow { 100% { transform: rotate(360deg); } }
+
+    /* HiTech Buttons */
+    .neon-button {
+      background: linear-gradient(135deg, rgba(255,0,255,0.2), rgba(0,255,255,0.2));
+      border: 1px solid #00ffff; color: white; font-family: 'Exo 2', sans-serif;
+      text-transform: uppercase; box-shadow: 0 0 15px rgba(0, 255, 255, 0.3), inset 0 0 10px rgba(255, 0, 255, 0.2);
+      transition: all 0.3s ease; cursor: pointer;
+    }
+    .neon-button:hover {
+      background: linear-gradient(135deg, rgba(255,0,255,0.4), rgba(0,255,255,0.4));
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.6), inset 0 0 20px rgba(255, 0, 255, 0.4);
+      transform: translateY(-3px) scale(1.02);
+    }
+    .neon-button:disabled {
+      background: rgba(50,50,50,0.5); border-color: #333; box-shadow: none; color: #666;
+      cursor: not-allowed; transform: none;
+    }
+
+    @keyframes attention-pulse {
+      0% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 0, 255, 0.5); border-color: #ff00ff; }
+      50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(0, 255, 255, 0.8); border-color: #00ffff; }
+      100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 0, 255, 0.5); border-color: #ff00ff; }
+    }
+    .btn-attention {
+      animation: attention-pulse 2s infinite; background: linear-gradient(45deg, rgba(255,0,255,0.3), rgba(0,255,255,0.3));
+      background-size: 200% 200%;
+    }
+
+    /* Kahoot Grids */
+    .kahoot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; width: 100%; }
+    .player-kahoot-grid { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 1rem; height: 60vh; width: 100%; }
+
+    .answer-btn {
+      position: relative; font-size: 1.5rem; font-weight: 800; border-radius: 1rem;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+      display: flex; align-items: center; justify-content: space-between; padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); cursor: pointer;
+    }
+    .answer-btn:active { transform: scale(0.95); }
+    .answer-btn .shape-icon { font-size: 3rem; margin-left: 1rem; filter: drop-shadow(0 0 5px rgba(255,255,255,0.5)); }
+
+    /* Colors */
+    .color-0 { background: linear-gradient(135deg, rgba(226, 27, 60, 0.7), rgba(160, 13, 36, 0.9)); border-color: #ff4d6d; box-shadow: 0 0 15px rgba(226, 27, 60, 0.4); }
+    .color-1 { background: linear-gradient(135deg, rgba(19, 104, 206, 0.7), rgba(11, 69, 140, 0.9)); border-color: #3a86ff; box-shadow: 0 0 15px rgba(19, 104, 206, 0.4); }
+    .color-2 { background: linear-gradient(135deg, rgba(216, 158, 0, 0.7), rgba(150, 111, 0, 0.9)); border-color: #ffbe0b; box-shadow: 0 0 15px rgba(216, 158, 0, 0.4); }
+    .color-3 { background: linear-gradient(135deg, rgba(38, 137, 12, 0.7), rgba(21, 81, 6, 0.9)); border-color: #38b000; box-shadow: 0 0 15px rgba(38, 137, 12, 0.4); }
+
+    .color-0:hover { border-color: #ff0055; box-shadow: 0 0 30px rgba(226, 27, 60, 0.8), inset 0 0 20px rgba(255,77,109,0.5); }
+    .color-1:hover { border-color: #00f0ff; box-shadow: 0 0 30px rgba(19, 104, 206, 0.8), inset 0 0 20px rgba(58,134,255,0.5); }
+    .color-2:hover { border-color: #ffea00; box-shadow: 0 0 30px rgba(216, 158, 0, 0.8), inset 0 0 20px rgba(255,190,11,0.5); }
+    .color-3:hover { border-color: #00ff00; box-shadow: 0 0 30px rgba(38, 137, 12, 0.8), inset 0 0 20px rgba(56,176,0,0.5); }
+
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(50px) scale(0.95); } to { opacity: 1; transform: translateX(0) scale(1); } }
+    .slide-in { animation: slideInRight 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+    .score-text { font-family: 'Orbitron', sans-serif; }
+
+    .timer-svg { transform: rotate(-90deg); }
+    .timer-circle-bg { fill: none; stroke: rgba(255, 255, 255, 0.05); stroke-width: 8; }
+    .timer-circle-fg {
+      fill: none; stroke: #00ffff; stroke-width: 8; stroke-linecap: round;
+      transition: stroke-dashoffset 0.1s linear, stroke 0.3s; filter: drop-shadow(0 0 8px #00ffff);
+    }
+    .timer-text {
+      font-family: 'Orbitron', sans-serif; fill: white; font-size: 2.5rem; font-weight: 900;
+      text-anchor: middle; dominant-baseline: central; filter: drop-shadow(0 2px 5px rgba(0,0,0,1));
+    }
+    .pulse-danger { animation: pulse-timer 0.8s infinite; }
+    .pulse-danger-ring { stroke: #ff0055 !important; filter: drop-shadow(0 0 15px #ff0055); }
+    @keyframes pulse-timer { 0% { transform: scale(1); } 50% { transform: scale(1.1); color: #ff0055; } 100% { transform: scale(1); } }
+
+    .confetti-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; overflow: hidden; }
+    .confetti { position: absolute; width: 8px; height: 20px; animation: fall linear forwards; border-radius: 4px; box-shadow: 0 0 10px currentColor; }
+    @keyframes fall { to { transform: translateY(100vh) rotate(1080deg); } }
+
+    .download-btn {
+      position: fixed; bottom: 20px; right: 20px;
+      background: linear-gradient(135deg, #00ffff, #ff00ff);
+      color: #0a0a0f; padding: 10px 20px; border-radius: 8px;
+      font-family: 'Exo 2', sans-serif; font-weight: bold; text-decoration: none;
+      box-shadow: 0 4px 15px rgba(0, 255, 255, 0.4); transition: transform 0.2s;
+      z-index: 10000; display: flex; align-items: center; gap: 8px; border: none; cursor: pointer;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.left-0{left:0px}.top-0{top:0px}.z-10{z-index:10}.m-0{margin:0px}.mx-auto{margin-left:auto;margin-right:auto}.my-10{margin-top:2.5rem;margin-bottom:2.5rem}.mb-10{margin-bottom:2.5rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mb-2{margin-bottom:0.5rem}.flex{display:flex}.h-20{height:5rem}.h-24{height:6rem}.h-full{height:100%}.h-64{height:16rem}.max-h-\[75vh\]{max-height:75vh}.min-h-screen{min-height:100vh}.w-full{width:100%}.w-20{width:5rem}.w-24{width:6rem}.w-64{width:16rem}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-not-allowed{cursor:not-allowed}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-3{gap:0.75rem}.gap-6{gap:1.5rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-cyan-500\/20{border-color:rgb(6 182 212 / 0.2)}.border-pink-500{--tw-border-opacity:1;border-color:rgb(236 72 153 / var(--tw-border-opacity, 1))}.border-pink-500\/50{border-color:rgb(236 72 153 / 0.5)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}.bg-pink-500{--tw-bg-opacity:1;background-color:rgb(236 72 153 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.p-4{padding:1rem}.p-12{padding:3rem}.p-10{padding:2.5rem}.p-8{padding:2rem}.px-8{padding-left:2rem;padding-right:2rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.px-12{padding-left:3rem;padding-right:3rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pr-4{padding-right:1rem}.pb-4{padding-bottom:1rem}.text-center{text-align:center}.text-right{text-align:right}.font-\[\'Orbitron\'\]{font-family:'Orbitron'}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.font-black{font-weight:900}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.tracking-widest{letter-spacing:0.1em}.tracking-wider{letter-spacing:0.05em}.text-\[\#00ffff\]{--tw-text-opacity:1;color:rgb(0 255 255 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-cyan-500{--tw-text-opacity:1;color:rgb(6 182 212 / var(--tw-text-opacity, 1))}.text-pink-500{--tw-text-opacity:1;color:rgb(236 72 153 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.opacity-30{opacity:0.3}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:flex-row{flex-direction:row}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}}@media (min-width: 768px){.md\:w-1\/3{width:33.333333%}.md\:flex-row{flex-direction:row}.md\:p-6{padding:1.5rem}.md\:text-5xl{font-size:3rem;line-height:1}}@media (min-width: 1024px){.lg\:text-6xl{font-size:3.75rem;line-height:1}}</style></head>
+<body class="p-4 md:p-6 flex flex-col items-center min-h-screen relative">
+  <div class="stars-bg"></div>
+  <div id="confetti-root"></div>
+  
+  <div id="app" class="w-full flex flex-col items-center flex-1"><div class="min-h-screen flex items-center justify-center text-[#00ffff] font-['Orbitron'] text-3xl tracking-widest" dir="ltr">INITIALIZING V3...</div></div>
+
+  
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {apiKey: "AIzaSyA_380ZpnFNIlli1SI9O1roQUvIytkNtek", authDomain: "purim-quiz-bareket.firebaseapp.com", projectId: "purim-quiz-bareket", storageBucket: "purim-quiz-bareket.firebasestorage.app", messagingSenderId: "21906740731", appId: "1:21906740731:web:391ddca13cb300b581275e"};
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const appId = 'purim-quiz-bareket';
+    const publicDataPath = `artifacts/${appId}/public/data`;
+
+    const QUIZ_QUESTIONS = [
+      { id: 1, question: "מהי השיעור המינימלי למשלוח מנות - כמה אוכל צריך לשלוח?", options: ["כזית מכל מין", "כשיעור אכילת פרס", "מנה הראויה להתכבד", "רק מאכלים מבושלים"], correctIndex: 2, explanation: "על המנות להיות מכובדות וראויות להגשה (מנה הראויה להתכבד)." },
+      { id: 2, question: "האם נשים חייבות במקרא מגילה?", options: ["פטורות", "חייבות לשמוע", "חייבות לקרוא", "תלוי במנהג"], correctIndex: 1, explanation: "נשים חייבות במקרא מגילה, ולרוב יוצאות ידי חובה בשמיעה." },
+      { id: 3, question: "האם מותר לשלוח משלוח מנות דרך שליח?", options: ["לא, חייב למסור ביד", "כן, לכתחילה עדיף", "כן, רק בדיעבד", "רק אם השליח קרוב משפחה"], correctIndex: 1, explanation: "מכיוון שזה נקרא 'משלוח' מנות, לכתחילה רצוי ומהודר לתת דרך שליח." },
+      { id: 4, question: "האם מתנות לאביונים חייבות להינתן דווקא ביום פורים?", options: ["כן, בו ביום", "לא, גם לפני", "גם אחרי פורים", "תלוי בעושר האדם"], correctIndex: 0, explanation: "המתנות צריכות להינתן ולשמח את האביונים ביום הפורים עצמו." },
+      { id: 5, question: "מהו הדין אם קרא את המגילה והפסיד פסוק אחד?", options: ["יצא ידי חובה", "לא יצא, צריך לחזור", "תלוי איזה פסוק", "משלים מתוך חומש"], correctIndex: 1, explanation: "חובה לשמוע כל מילה, ואם הפסיד עליו להשלים ולחזור מאותו מקום." },
+      { id: 6, question: "האם מותר לאכול סעודת פורים בלילה?", options: ["כן, לכתחילה", "לא, עיקר הסעודה ביום", "בדיעבד בלבד", "תלוי בזמן"], correctIndex: 1, explanation: "עיקר מצוות סעודת פורים מתקיימת דווקא ביום, ולא בלילה." },
+      { id: 7, question: "מהו הדין אם קרא את המגילה ביום בלי לשמוע בלילה?", options: ["יצא ידי חובת יום", "לא יצא כלל", "צריך לחזור", "חייב כפרה"], correctIndex: 0, explanation: "אלו שתי מצוות נפרדות, לכן יצא ידי חובת הקריאה של היום." },
+      { id: 8, question: "האם מותר לעבוד בפורים?", options: ["אסור לגמרי", "מותר לכתחילה", "נהגו שלא לעשות מלאכה", "רק בחול המועד"], correctIndex: 2, explanation: "מעיקר הדין מותר, אך נהגו ישראל שלא לעשות מלאכה, והעושה לא רואה בה סימן ברכה." },
+      { id: 9, question: "האם נותנים מחצית השקל גם עבור ילדים?", options: ["כן", "לא", "רק מגיל 13", "רק מגיל 20"], correctIndex: 0, explanation: "המנהג הוא לתת זכר למחצית השקל עבור כל בני המשפחה, כולל הילדים." },
+      { id: 10, question: "כמה מתנות לאביונים צריך לתת לכל הפחות?", options: ["מתנה אחת לאביון אחד", "שתי מתנות לשני אביונים", "שתי מתנות לאביון אחד", "שלוש מתנות"], correctIndex: 1, explanation: "המינימום ההלכתי הוא שתי מתנות נפרדות שניתנות לשני אביונים." },
+      { id: 11, question: "האם אפשר לתת משלוח מנות של כסף?", options: ["כן", "לא", "רק לעני", "בדיעבד"], correctIndex: 1, explanation: "משלוח מנות חייב להיות של אוכל או משקה המוכנים לאכילה, ולא כסף." },
+      { id: 12, question: "האם מותר לקרוא את עשרת בני המן בנשימה אחת?", options: ["אסור", "מצווה לכתחילה", "בדיעבד", "לא משנה"], correctIndex: 1, explanation: "מצווה לקרוא את כולם בנשימה אחת כדי להראות שכולם נהרגו יחד." },
+      { id: 13, question: "האם משלוח מנות צריך להיות משני מינים שונים?", options: ["כן", "לא", "רק ברכות שונות", "עדיף"], correctIndex: 0, explanation: "חובה לשלוח לפחות שני מינים שונים של מאכל או משקה ('מנות')." },
+      { id: 14, question: "עד מתי אפשר לקרוא מגילה ביום?", options: ["חצות", "פלג המנחה", "שקיעה", "צאת הכוכבים"], correctIndex: 2, explanation: "זמן קריאת היום מסתיים בשקיעת החמה." },
+      { id: 15, question: "האם מותר לשבת בקריאת המגילה?", options: ["כן", "לא", "הציבור יושב הקורא עומד", "רק נשים"], correctIndex: 2, explanation: "הקורא לציבור חייב לעמוד, אך הקהל השומע רשאי בהחלט לשבת." },
+      { id: 16, question: "האם מותר לגעת בקלף המגילה בידיים?", options: ["כן", "אסור", "עם מטפחת", "רק בברכות"], correctIndex: 1, explanation: "אסור לגעת ישירות בקלף (כתבי הקודש מטמאים את הידיים), יש לאחוז בעץ או במפה." },
+      { id: 17, question: "האם צ'ק נחשב כמתנות לאביונים?", options: ["כן", "לא", "אם ניתן לפדיון ביום", "רק מזומן"], correctIndex: 2, explanation: "אם העני יכול לממש את הצ'ק ולהשתמש בכסף בו ביום - זה כשר." },
+      { id: 18, question: "שכח על הניסים בברכת המזון, האם חוזר?", options: ["חוזר", "אינו חוזר", "אומר בהרחמן", "תלוי אם סיים"], correctIndex: 2, explanation: "אינו חוזר לתחילת הברכה, אלא יכול להוסיף את ההזכרה ב'הרחמן'." },
+      { id: 19, question: "האם חייבים ללמוד תורה בפורים?", options: ["לא, זה יום משתה", "כן, גם בפורים", "מעט לפני הסעודה", "רק בלילה"], correctIndex: 2, explanation: "ראוי ללמוד תורה לפני תחילת סעודת הפורים (ליהודים הייתה אורה - זו תורה)." },
+      { id: 20, question: "כמה יין צריך לשתות?", options: ["רביעית", "רוב רביעית", "יותר מהרגלו", "ליטר"], correctIndex: 2, explanation: "ההלכה המעשית היא שישתה מעט יותר מהרגלו וילך לישון." },
+      { id: 21, question: "האם חובה לשמוע זכור במנין?", options: ["כן, דאורייתא", "לא", "מנהג טוב", "רק לגברים"], correctIndex: 0, explanation: "קריאת פרשת זכור היא מדאורייתא, ויש לשמעה במניין פה אחד." },
+      { id: 22, question: "האם מותר להפסיק בדיבור באמצע המגילה?", options: ["מותר", "אסור", "רק לצורך", "בין הפרקים"], correctIndex: 1, explanation: "אסור להפסיק בדיבור מתחילת קריאת המגילה ועד לסוף הברכה האחרונה." },
+      { id: 23, question: "האם מותר לשלוח משלוח מנות בעילום שם?", options: ["כן", "לא", "בדיעבד", "מחלוקת"], correctIndex: 1, explanation: "היות והמטרה היא להרבות אהבה ורעות, המקבל צריך לדעת מי השולח." },
+      { id: 24, question: "האם מותר לקרוא את המגילה בישיבה ליחיד?", options: ["כן", "לא", "רק לזקן", "בדיעבד"], correctIndex: 0, explanation: "אדם שקורא לעצמו ביחידות רשאי לקרוא את המגילה כשהוא יושב." },
+      { id: 25, question: "מה מברכים על אוזני המן?", options: ["המוציא", "מזונות", "שהכל", "תלוי במילוי"], correctIndex: 1, explanation: "אוזני המן נחשבים 'פת הבאה בכיסנין' וברכתם בורא מיני מזונות." }
+    ];
+
+    window.TIME_LIMIT = 20;
+    window.SHAPES = ["▲", "◆", "●", "■"];
+
+    const state = {
+      user: null, role: null, playerName: '', playerScore: 0,
+      hasAnsweredCurrent: false, timeLeft: 20,
+      gameState: { status: 'setup', currentQuestionIndex: 0, startTime: null },
+      players: []
+    };
+    window.state = state;
+
+    window.getJoinUrl = () => `${window.location.origin}${window.location.pathname}?join=true`;
+
+    onAuthStateChanged(auth, (currentUser) => {
+      state.user = currentUser;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('join') === 'true' && !state.role) { state.role = 'player'; }
+      if (state.user) setupListeners();
+      render();
+    });
+    
+    // ניסיון התחברות אנונימית
+    signInAnonymously(auth).catch(e => console.error(e));
+
+    function setupListeners() {
+      onSnapshot(doc(db, publicDataPath, 'gameState', 'current'), (docSnap) => {
+        if (docSnap.exists()) {
+          const newState = docSnap.data();
+          if (newState.status === 'question' && newState.currentQuestionIndex !== state.gameState.currentQuestionIndex) {
+            state.hasAnsweredCurrent = false;
+          }
+          state.gameState = newState;
+          render();
+        }
+      });
+      onSnapshot(collection(db, publicDataPath, 'players'), (snapshot) => {
+        const pList = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        pList.sort((a, b) => b.score - a.score);
+        state.players = pList;
+        render();
+      });
+    }
+
+    window.becomeHost = async () => {
+      state.role = 'host';
+      render();
+      if (!state.user) return;
+      try {
+        const snap = await getDocs(collection(db, publicDataPath, 'players'));
+        for (const d of snap.docs) await deleteDoc(doc(db, publicDataPath, 'players', d.id));
+        await setDoc(doc(db, publicDataPath, 'gameState', 'current'), { status: 'lobby', currentQuestionIndex: 0, startTime: null });
+      } catch(e) { console.error(e); }
+    };
+
+    window.joinGame = async (e) => {
+      e.preventDefault();
+      if (!state.playerName.trim() || !state.user) return;
+      await setDoc(doc(db, publicDataPath, 'players', state.user.uid), { name: state.playerName, score: 0 });
+      state.role = 'player-active';
+      render();
+    };
+
+    window.startQuiz = () => setDoc(doc(db, publicDataPath, 'gameState', 'current'), { ...state.gameState, status: 'question', currentQuestionIndex: 0, startTime: Date.now() });
+    window.showCorrectAnswer = () => setDoc(doc(db, publicDataPath, 'gameState', 'current'), { ...state.gameState, status: 'show-answer' });
+    window.nextQuestion = () => {
+      const nextIdx = state.gameState.currentQuestionIndex + 1;
+      const status = nextIdx < QUIZ_QUESTIONS.length ? 'question' : 'presentation';
+      setDoc(doc(db, publicDataPath, 'gameState', 'current'), { ...state.gameState, status, currentQuestionIndex: nextIdx, startTime: Date.now() });
+    };
+    window.triggerPodium = () => setDoc(doc(db, publicDataPath, 'gameState', 'current'), { ...state.gameState, status: 'podium' });
+
+    window.submitAnswer = async (index) => {
+      if (state.hasAnsweredCurrent || state.gameState.status !== 'question') return;
+      state.hasAnsweredCurrent = true;
+      const currentQ = QUIZ_QUESTIONS[state.gameState.currentQuestionIndex];
+      let points = 0;
+      if (index === currentQ.correctIndex) {
+        const timeTaken = (Date.now() - state.gameState.startTime) / 1000;
+        const speedRatio = Math.max(0, (window.TIME_LIMIT - timeTaken) / window.TIME_LIMIT);
+        points = Math.floor(500 + (500 * speedRatio));
+      }
+      state.playerScore += points;
+      await setDoc(doc(db, publicDataPath, 'players', state.user.uid), { name: state.playerName, score: state.playerScore, lastAnswerTime: Date.now() });
+      render();
+    };
+
+    window.downloadCurrentHtml = () => {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('#downloadHtmlBtn').remove();
+      const appReset = clone.querySelector('#app');
+      if (appReset) appReset.innerHTML = '<div class="min-h-screen flex items-center justify-center text-[#00ffff] font-[\'Orbitron\'] text-3xl tracking-widest" dir="ltr">INITIALIZING V3...</div>';
+      const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'v3-HiTech.html';
+      a.click();
+    };
+
+    window.copyLink = () => {
+      const url = window.getJoinUrl();
+      navigator.clipboard.writeText(url).then(() => alert('הועתק!'));
+    };
+
+    setInterval(() => {
+      if (state.role === 'host' && state.gameState.status === 'question' && state.gameState.startTime) {
+        const elapsed = (Date.now() - state.gameState.startTime) / 1000;
+        state.timeLeft = Math.max(0, 20 - elapsed);
+        
+        const timerText = document.getElementById('timer-text-el');
+        const timerCircle = document.getElementById('timer-circle-el');
+        if(timerText && timerCircle) {
+           timerText.innerText = Math.ceil(state.timeLeft);
+           timerCircle.style.strokeDashoffset = 283 - (283 * (state.timeLeft / 20));
+           if(state.timeLeft <= 5) {
+             timerText.classList.add('pulse-danger');
+             timerCircle.classList.add('pulse-danger-ring');
+           }
+        }
+        if (state.timeLeft <= 0) window.showCorrectAnswer();
+      }
+    }, 100);
+
+    window.render = function render() {
+      const app = document.getElementById('app');
+      
+      if (!state.role) {
+        app.innerHTML = `
+          <header class="w-full max-w-7xl flex justify-between items-center mb-8 p-4 bg-slate-900/80 rounded-2xl border border-white/20 backdrop-blur-md">
+            <h1 class="glitch-title m-0 tracking-wider text-2xl sm:text-4xl" data-text="PURIM TECH QUIZ v3">PURIM TECH QUIZ v3</h1>
+          </header>
+          <main class="w-full max-w-7xl flex-1 flex flex-col justify-center">
+            <div class="neon-box p-12 text-center max-w-2xl mx-auto slide-in">
+              <i data-lucide="scan-line" class="mx-auto text-[#00ffff] mb-6 w-20 h-20"></i>
+              <h2 class="text-4xl font-black mb-10 text-white">ברוכים הבאים לחידון פורים v3! 🚀</h2>
+              <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <button onclick="window.becomeHost()" class="neon-button px-8 py-5 rounded-2xl text-2xl font-black flex items-center justify-center gap-3">
+                  <i data-lucide="monitor-play"></i> הפעל חדר (מנחה)
+                </button>
+                <button onclick="window.state.role='player'; window.render()" class="bg-white/90 text-slate-900 px-8 py-5 rounded-2xl text-2xl font-black flex items-center justify-center gap-3 hover:bg-white transition-all shadow-lg">
+                  <i data-lucide="users"></i> הצטרף כשחקן
+                </button>
+              </div>
+            </div>
+          </main>`;
+        if(window.lucide) lucide.createIcons(); return;
+      }
+
+      if (!state.user) { app.innerHTML = '<div class="min-h-screen flex items-center justify-center text-[#00ffff] font-[\'Orbitron\'] text-3xl tracking-widest">CONNECTING...</div>'; return; }
+      
+      const { status, currentQuestionIndex } = state.gameState;
+      const currentQ = QUIZ_QUESTIONS[currentQuestionIndex];
+
+      let html = `
+        <header class="w-full max-w-7xl flex justify-between items-center mb-8 p-4 bg-slate-900/80 rounded-2xl border border-white/20">
+          <h1 class="glitch-title m-0 tracking-wider text-2xl sm:text-4xl" data-text="PURIM TECH QUIZ v3">PURIM TECH QUIZ v3</h1>
+          <div class="flex items-center gap-4">
+            <div class="bg-slate-800 px-5 py-2 rounded-xl border border-pink-500/50 flex items-center gap-3">
+              <i data-lucide="users" class="text-pink-500"></i>
+              <span class="font-bold text-lg">${state.role === 'host' ? 'מנחה' : state.playerName}</span>
+            </div>
+            ${state.role === 'player-active' ? `<div class="bg-slate-800 px-5 py-2 rounded-xl border border-cyan-500/50"><span class="font-black text-2xl">${state.playerScore}</span></div>` : ''}
+          </div>
+        </header>
+        <main class="w-full max-w-7xl flex-1 flex flex-col justify-center">`;
+
+      if (state.role === 'player' && status !== 'podium') {
+        html += `
+          <div class="neon-box p-10 max-w-md mx-auto text-center slide-in">
+            <h2 class="text-3xl font-black mb-8 text-[#00ffff]">התחברות למערכת 🥸</h2>
+            <form onsubmit="window.joinGame(event)" class="flex flex-col gap-6">
+              <input type="text" oninput="window.state.playerName=this.value" placeholder="הכנס כינוי..." class="p-5 rounded-xl bg-black/50 border-2 border-pink-500 text-white text-2xl text-center font-bold focus:outline-none focus:border-cyan-500 transition-all" maxlength="15" required />
+              <button type="submit" class="neon-button btn-attention py-5 rounded-xl text-2xl font-black">היכנס למשחק!</button>
+            </form>
+          </div>`;
+      } else if (status === 'lobby' && state.role === 'host') {
+        html += `
+          <div class="flex flex-col md:flex-row gap-8 slide-in h-full">
+            <div class="flex-1 neon-box p-10 flex flex-col items-center justify-center text-center">
+              <h2 class="text-4xl sm:text-5xl font-black mb-2 text-white">סרקו כדי להצטרף!</h2>
+              <div class="qr-rainbow-border my-10">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(window.getJoinUrl())}&margin=10&bgcolor=ffffff&color=0a0a0f" class="w-64 h-64 rounded-xl bg-white"/>
+              </div>
+              <button onclick="window.startQuiz()" ${state.players.length===0?'disabled':''} class="w-full max-w-md py-6 rounded-2xl text-2xl font-black transition-all ${state.players.length > 0 ? 'neon-button btn-attention' : 'bg-slate-800 text-gray-500 border border-slate-700 cursor-not-allowed'}">
+                <i data-lucide="play"></i> התחל חידון עכשיו!
+              </button>
+            </div>
+            <div class="w-full md:w-1/3 neon-box p-8 flex flex-col max-h-[75vh]">
+              <h3 class="text-2xl font-black mb-6 flex items-center justify-between border-b border-cyan-500/30 pb-4">שחקנים מחוברים <span class="bg-pink-500 text-white px-4 py-1 rounded-full text-lg">${state.players.length}</span></h3>
+              <div class="flex-1 overflow-y-auto space-y-3">
+                ${state.players.map(p => `<div class="bg-slate-800/80 p-4 rounded-xl border-r-4 border-cyan-500 flex items-center gap-4"><span class="font-bold text-xl">${p.name}</span></div>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      } else if (status === 'question' || status === 'show-answer') {
+        if (state.role === 'host') {
+          html += `
+            <div class="w-full flex flex-col slide-in">
+              <div class="flex justify-between items-center mb-6">
+                <div class="bg-slate-900/90 px-6 py-3 rounded-2xl border border-pink-500 font-black text-2xl text-pink-500 tracking-widest uppercase">שאלה ${currentQuestionIndex + 1} / ${QUIZ_QUESTIONS.length}</div>
+                <div class="relative w-24 h-24 flex items-center justify-center bg-slate-900 rounded-full border border-cyan-500/20">
+                  <svg class="timer-svg absolute top-0 left-0 w-full h-full" viewBox="0 0 100 100"><circle class="timer-circle-bg" cx="50" cy="50" r="45" /><circle id="timer-circle-el" class="timer-circle-fg" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="0"/></svg>
+                  <span id="timer-text-el" class="timer-text z-10 text-cyan-500">20</span>
+                </div>
+              </div>
+              <div class="neon-box p-10 mb-8 text-center"><h2 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight">${currentQ.question}</h2></div>
+              <div class="kahoot-grid mb-8">
+                ${currentQ.options.map((opt, i) => `
+                  <div class="answer-btn color-${i} ${status === 'show-answer' && i !== currentQ.correctIndex ? 'opacity-30' : ''} ${status === 'show-answer' && i === currentQ.correctIndex ? 'scale-105 border-white' : ''}">
+                    <span class="shape-icon">${window.SHAPES[i]}</span><span class="flex-1 text-right text-3xl pr-4">${opt}</span>
+                  </div>`).join('')}
+              </div>
+              <div class="flex justify-center">
+                <button onclick="${status === 'question' ? 'window.showCorrectAnswer()' : 'window.nextQuestion()'}" class="neon-button px-12 py-5 rounded-2xl font-black text-2xl flex items-center gap-3">
+                  ${status === 'question' ? 'חשוף תשובה' : 'המשך'} <i data-lucide="play"></i>
+                </button>
+              </div>
+            </div>`;
+        } else {
+          html += `
+            <div class="w-full flex-1 flex flex-col justify-center slide-in">
+              ${status === 'question' && !state.hasAnsweredCurrent ? `
+                <div class="player-kahoot-grid">
+                  ${[0,1,2,3].map(i => `<button onclick="window.submitAnswer(${i})" class="answer-btn color-${i} w-full h-full flex items-center justify-center text-6xl shadow-xl active:translate-y-2 rounded-3xl">${window.SHAPES[i]}</button>`).join('')}
+                </div>` : `
+                <div class="neon-box p-12 text-center h-[50vh] flex flex-col justify-center items-center">
+                  <i data-lucide="${status === 'show-answer' ? (state.hasAnsweredCurrent ? 'timer' : 'x-circle') : 'check-circle-2'}" class="w-24 h-24 mb-6 ${status === 'show-answer' && !state.hasAnsweredCurrent ? 'text-red-500' : 'text-cyan-500'}"></i>
+                  <h2 class="text-5xl font-black uppercase">${status === 'show-answer' ? (state.hasAnsweredCurrent ? 'הזמן נגמר!' : 'לא הספקת לענות!') : 'התשובה נקלטה!'}</h2>
+                  <p class="text-2xl text-cyan-500 mt-4">הבט במסך הראשי...</p>
+                </div>`}
+            </div>`;
+        }
+      } else if (status === 'presentation') {
+        if (state.role === 'host') {
+          html += `
+            <div class="w-full neon-box p-10 overflow-hidden flex flex-col max-h-[85vh] border-pink-500 shadow-2xl">
+              <h2 class="text-5xl font-black text-center mb-8 uppercase tracking-widest drop-shadow-md">סיכום הלכות פורים 🤓</h2>
+              <div class="space-y-6 overflow-y-auto p-4 flex-1">
+                ${QUIZ_QUESTIONS.map((q, i) => `
+                  <div class="bg-slate-800/90 p-6 rounded-2xl border-r-4 border-cyan-500">
+                    <h3 class="text-2xl font-bold mb-3"><span class="text-cyan-500">${i + 1}.</span> ${q.question}</h3>
+                    <div class="text-xl text-green-400 font-black mb-4">✓ ${q.options[q.correctIndex]}</div>
+                    <p class="text-gray-300 italic text-lg leading-relaxed border-t border-white/10 pt-3">${q.explanation}</p>
+                  </div>`).join('')}
+              </div>
+              <div class="mt-8 flex justify-center"><button onclick="window.triggerPodium()" class="bg-gradient-to-r from-pink-500 to-cyan-500 text-black px-16 py-6 rounded-3xl font-black text-4xl hover:scale-105 transition-all">חשוף מנצחים!</button></div>
+            </div>`;
+        } else {
+          html += '<div class="neon-box p-12 text-center max-w-md mx-auto slide-in border-pink-500"><div class="text-8xl mb-6 animate-pulse">👀</div><h2 class="text-4xl font-black text-pink-500 mb-6 uppercase">זמן הסברים!</h2><p class="text-2xl text-white">הבט למסך הראשי של המנחה...</p></div>';
+        }
+      } else if (status === 'podium') {
+        html += `<div class="text-center w-full slide-in"><h2 class="glitch-title mb-16 animate-bounce text-6xl" data-text="אלופי הפורים! 👑">אלופי הפורים! 👑</h2><div class="flex items-end justify-center gap-6 h-[400px] mt-20 px-4">`;
+        [1, 0, 2].forEach((idx, i) => {
+          const p = state.players[idx];
+          if (p) html += `<div class="flex flex-col items-center w-1/3 max-w-[240px] ${idx === 0 ? 'z-10' : ''}" style="animation-delay: ${i*0.4}s"><span class="text-2xl font-black mb-2 truncate w-full text-white">${p.name}</span><span class="bg-slate-800 text-cyan-500 px-4 py-1 rounded-full border border-cyan-500/50 mb-4">${p.score} נק'</span><div class="w-full bg-gradient-to-t ${idx === 0 ? 'from-yellow-600 to-yellow-300 h-64' : idx === 1 ? 'from-slate-400 to-slate-100 h-48' : 'from-orange-700 to-orange-400 h-32'} rounded-t-3xl flex justify-center pt-6 text-black text-6xl font-black shadow-2xl border-t-4 border-white">${idx + 1}</div></div>`;
+        });
+        html += `</div></div>`;
+        if (state.role === 'host') setTimeout(window.generateConfetti, 100);
+      }
+
+      html += '</main>'; app.innerHTML = html; if(window.lucide) lucide.createIcons();
+    }
+    
+    // Initial call to set up the screen
+    render();
+  </script>
+
+</body></html>
